@@ -1,0 +1,38 @@
+body {
+    background-color: #FAF7F2;
+    color: #2C1810;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #F5E6D3;
+}
+::-webkit-scrollbar-thumb {
+    background: #D4A373;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #6F4E37;
+}
+
+/* Glassmorphism Effect */
+.glass-nav {
+    background: rgba(44, 24, 16, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+/* Smooth transitions */
+.transition-all-300 {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}

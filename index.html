@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma & Rasa - Premium Coffee & Eatery</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#2C1810',
+                        coffeebrown: '#6F4E37',
+                        caramel: '#D4A373',
+                        cream: '#F5E6D3',
+                        warmbg: '#FAF7F2',
+                        accent: '#C68B59'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- External Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- NAVBAR -->
+    <nav class="glass-nav text-cream fixed top-0 left-0 right-0 z-40 border-b border-caramel/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="resetFilters()">
+                <div class="w-10 h-10 rounded-full bg-caramel flex items-center justify-center text-espresso text-xl font-bold shadow-md">
+                    <i class="fa-solid fa-mug-hot"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-cream block leading-none">Aroma & Rasa</span>
+                    <span class="text-[10px] tracking-widest text-caramel uppercase font-semibold">Artisan Coffee & Eatery</span>
+                </div>
+            </div>
+
+            <!-- Header Actions / Cart Trigger -->
+            <div class="flex items-center space-x-4">
+                <button id="cartBtn" onclick="toggleCartDrawer()" class="relative bg-caramel/20 hover:bg-caramel/30 text-cream px-4 py-2.5 rounded-full flex items-center space-x-2 transition-all-300 border border-caramel/40">
+                    <i class="fa-solid fa-basket-shopping text-caramel"></i>
+                    <span class="font-medium text-sm hidden sm:inline">Keranjang</span>
+                    <span id="cartCountBadge" class="bg-caramel text-espresso font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-espresso text-cream">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1600&auto=format&fit=crop')] bg-cover bg-center"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-espresso/60 via-espresso/90 to-warmbg"></div>
+
+        <div class="relative max-w-5xl mx-auto px-4 text-center z-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-caramel/20 text-caramel text-xs font-semibold tracking-wider uppercase mb-3 border border-caramel/30">
+                Crafted with Passion
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold mb-4 text-cream leading-tight">
+                Nikmati Cita Rasa Kopi Otentik & Cokelat Pilihan
+            </h1>
+            <p class="text-cream/80 max-w-2xl mx-auto text-sm sm:text-base mb-8 font-light leading-relaxed">
+                Dari biji kopi pilihan terbaik nusantara hingga racikan barista profesional. Temukan kombinasi rasa favoritmu hari ini.
+            </p>
+
+            <!-- Instant Search Bar -->
+            <div class="max-w-xl mx-auto relative">
+                <div class="relative flex items-center">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 text-coffeebrown text-lg"></i>
+                    <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari nama kopi, latte, croissant, atau notes rasa..." class="w-full pl-12 pr-10 py-3.5 sm:py-4 rounded-full bg-white text-espresso placeholder-coffeebrown/60 text-sm focus:outline-none focus:ring-2 focus:ring-caramel shadow-lg">
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-4 text-gray-400 hover:text-espresso">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-16 relative z-20">
+        
+        <!-- CATEGORY TABS -->
+        <div class="bg-white rounded-2xl p-2 sm:p-3 shadow-md mb-8 border border-caramel/10 flex items-center space-x-2 overflow-x-auto no-scrollbar">
+            <button onclick="setCategory('all')" data-cat="all" class="cat-btn flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-medium transition-all-300 bg-espresso text-cream shadow">
+                <i class="fa-solid fa-border-all mr-2"></i>Semua Menu
+            </button>
+            <button onclick="setCategory('hot-coffee')" data-cat="hot-coffee" class="cat-btn flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-medium text-coffeebrown hover:bg-cream/50 transition-all-300">
+                <i class="fa-solid fa-mug-hot mr-2"></i>Hot Coffee
+            </button>
+            <button onclick="setCategory('iced-coffee')" data-cat="iced-coffee" class="cat-btn flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-medium text-coffeebrown hover:bg-cream/50 transition-all-300">
+                <i class="fa-solid fa-glass-water-droplet mr-2"></i>Iced Coffee
+            </button>
+            <button onclick="setCategory('non-coffee')" data-cat="non-coffee" class="cat-btn flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-medium text-coffeebrown hover:bg-cream/50 transition-all-300">
+                <i class="fa-solid fa-leaf mr-2"></i>Non-Coffee
+            </button>
+            <button onclick="setCategory('signature')" data-cat="signature" class="cat-btn flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-medium text-coffeebrown hover:bg-cream/50 transition-all-300">
+                <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Special Signature
+            </button>
+            <button onclick="setCategory('dessert')" data-cat="dessert" class="cat-btn flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-medium text-coffeebrown hover:bg-cream/50 transition-all-300">
+                <i class="fa-solid fa-cookie-bite mr-2"></i>Dessert & Pastry
+            </button>
+        </div>
+
+        <!-- DETAILED FILTERS & SORTING BAR -->
+        <div class="bg-white/80 rounded-2xl p-4 shadow-sm mb-8 border border-caramel/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 flex-1">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-coffeebrown mb-1">Kafein</label>
+                    <select id="caffeineFilter" onchange="applyFilters()" class="w-full bg-warmbg border border-caramel/20 rounded-lg px-3 py-2 text-xs font-medium text-espresso focus:outline-none focus:ring-1 focus:ring-caramel">
+                        <option value="all">Semua Level</option>
+                        <option value="high">Tinggi (Strong)</option>
+                        <option value="medium">Sedang (Medium)</option>
+                        <option value="low">Rendah / Bebas</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-coffeebrown mb-1">Manis</label>
+                    <select id="sweetnessFilter" onchange="applyFilters()" class="w-full bg-warmbg border border-caramel/20 rounded-lg px-3 py-2 text-xs font-medium text-espresso focus:outline-none focus:ring-1 focus:ring-caramel">
+                        <option value="all">Semua Profil</option>
+                        <option value="bitter">Pahit / Mild</option>
+                        <option value="balanced">Seimbang</option>
+                        <option value="sweet">Manis / Sweet</option>
+                    </select>
+                </div>
+                <div class="col-span-2 sm:col-span-1">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-coffeebrown mb-1">Spesial Badge</label>
+                    <select id="badgeFilter" onchange="applyFilters()" class="w-full bg-warmbg border border-caramel/20 rounded-lg px-3 py-2 text-xs font-medium text-espresso focus:outline-none focus:ring-1 focus:ring-caramel">
+                        <option value="all">Semua Produk</option>
+                        <option value="Best Seller">Best Seller</option>
+                        <option value="New">Menu Baru</option>
+                        <option value="Favorite">Favorit</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 md:border-l md:border-caramel/20 md:pl-4">
+                <i class="fa-solid fa-arrow-down-short-wide text-caramel"></i>
+                <label class="text-xs font-semibold text-espresso whitespace-nowrap">Urutkan:</label>
+                <select id="sortBy" onchange="applyFilters()" class="bg-warmbg border border-caramel/20 rounded-lg px-3 py-2 text-xs font-medium text-espresso focus:outline-none focus:ring-1 focus:ring-caramel">
+                    <option value="default">Rekomendasi</option>
+                    <option value="price-low">Harga: Termurah</option>
+                    <option value="price-high">Harga: Termahal</option>
+                    <option value="rating">Rating Tertinggi</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- MENU GRID CONTAINER -->
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white/60 rounded-3xl border border-dashed border-caramel/30 my-8">
+            <div class="w-16 h-16 bg-cream rounded-full flex items-center justify-center mx-auto mb-4 text-caramel text-2xl">
+                <i class="fa-solid fa-mug-saucer"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-espresso mb-1">Menu Tidak Ditemukan</h3>
+            <p class="text-sm text-coffeebrown/80 mb-4">Coba sesuaikan kata kunci atau atur ulang opsi filter Anda.</p>
+            <button onclick="resetFilters()" class="px-5 py-2 bg-espresso text-cream text-xs font-semibold rounded-full hover:bg-coffeebrown transition">
+                Reset Semua Filter
+            </button>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-espresso text-cream/80 py-12 border-t border-caramel/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-caramel flex items-center justify-center text-espresso font-bold">
+                            <i class="fa-solid fa-mug-hot text-sm"></i>
+                        </div>
+                        <span class="font-serif text-lg font-bold text-cream">Aroma & Rasa</span>
+                    </div>
+                    <p class="text-xs text-cream/60 leading-relaxed">
+                        Menghadirkan pengalaman menikmati kopi kelas dunia dengan kehangatan suasana kedai kopi lokal modern.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm text-caramel mb-3">Jam Operasional</h4>
+                    <p class="text-xs text-cream/70 mb-1"><i class="fa-regular fa-clock mr-2 text-caramel"></i>Senin - Jumat: 08:00 - 22:00 WIB</p>
+                    <p class="text-xs text-cream/70"><i class="fa-regular fa-clock mr-2 text-caramel"></i>Sabtu - Minggu: 07:00 - 23:00 WIB</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm text-caramel mb-3">Lokasi & Kontak</h4>
+                    <p class="text-xs text-cream/70 mb-1"><i class="fa-solid fa-location-dot mr-2 text-caramel"></i>Jl. Senopati No. 45, Jakarta Selatan</p>
+                    <p class="text-xs text-cream/70"><i class="fa-brands fa-whatsapp mr-2 text-caramel"></i>+62 812-3456-7890</p>
+                </div>
+            </div>
+            <div class="pt-6 border-t border-caramel/10 text-center text-xs text-cream/40">
+                &copy; 2026 Aroma & Rasa Coffee Shop. Seluruh Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- PRODUCT CUSTOMIZATION MODAL -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-caramel/20 relative">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/40 text-white flex items-center justify-center hover:bg-black/70 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="relative h-56 sm:h-64 overflow-hidden rounded-t-3xl">
+                <img id="modalImg" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-6 right-6 text-white">
+                    <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-caramel text-espresso mb-1"></span>
+                    <h3 id="modalTitle" class="font-serif text-2xl font-bold"></h3>
+                    <p id="modalPriceHeader" class="text-caramel font-semibold text-lg"></p>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <p id="modalDescription" class="text-xs sm:text-sm text-coffeebrown/80 leading-relaxed"></p>
+                
+                <div class="bg-warmbg p-3 rounded-xl border border-caramel/20 flex items-center space-x-2">
+                    <i class="fa-solid fa-seedling text-caramel text-sm"></i>
+                    <span class="text-xs font-semibold text-espresso">Flavor Profile:</span>
+                    <span id="modalNotes" class="text-xs text-coffeebrown italic"></span>
+                </div>
+
+                <form id="customizeForm" onsubmit="addModalToCart(event)" class="space-y-4 pt-2">
+                    <div id="sizeOptionSection">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">1. Pilih Ukuran Cup</label>
+                        <div class="grid grid-cols-3 gap-2" id="sizeOptions"></div>
+                    </div>
+
+                    <div id="milkOptionSection" class="hidden">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">2. Pilihan Susu</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="border border-caramel/20 rounded-xl p-2.5 text-center cursor-pointer hover:border-caramel has-[:checked]:bg-cream/50 has-[:checked]:border-caramel transition">
+                                <input type="radio" name="milk" value="Fresh Dairy Milk" checked class="hidden">
+                                <span class="block text-xs font-semibold text-espresso">Dairy</span>
+                                <span class="text-[10px] text-coffeebrown">Standar</span>
+                            </label>
+                            <label class="border border-caramel/20 rounded-xl p-2.5 text-center cursor-pointer hover:border-caramel has-[:checked]:bg-cream/50 has-[:checked]:border-caramel transition">
+                                <input type="radio" name="milk" value="Oat Milk" class="hidden">
+                                <span class="block text-xs font-semibold text-espresso">Oat Milk</span>
+                                <span class="text-[10px] text-caramel font-semibold">+Rp 6.000</span>
+                            </label>
+                            <label class="border border-caramel/20 rounded-xl p-2.5 text-center cursor-pointer hover:border-caramel has-[:checked]:bg-cream/50 has-[:checked]:border-caramel transition">
+                                <input type="radio" name="milk" value="Almond Milk" class="hidden">
+                                <span class="block text-xs font-semibold text-espresso">Almond</span>
+                                <span class="text-[10px] text-caramel font-semibold">+Rp 8.000</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="drinkCustomSection" class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1">Level Gula</label>
+                            <select id="modalSweetness" class="w-full bg-warmbg border border-caramel/20 rounded-xl p-2.5 text-xs text-espresso font-medium focus:ring-caramel focus:outline-none">
+                                <option value="Normal Sugar (100%)">Normal (100%)</option>
+                                <option value="Less Sugar (50%)">Less Sugar (50%)</option>
+                                <option value="Slight Sugar (25%)">Slight (25%)</option>
+                                <option value="No Sugar (0%)">No Sugar (0%)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1">Level Es</label>
+                            <select id="modalIce" class="w-full bg-warmbg border border-caramel/20 rounded-xl p-2.5 text-xs text-espresso font-medium focus:ring-caramel focus:outline-none">
+                                <option value="Normal Ice">Normal Ice</option>
+                                <option value="Less Ice">Less Ice</option>
+                                <option value="No Ice">No Ice</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="addOnSection">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">Ekstra Tambahan</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center justify-between p-2.5 border border-caramel/20 rounded-xl cursor-pointer hover:bg-warmbg transition">
+                                <div class="flex items-center space-x-2">
+                                    <input type="checkbox" id="extraShot" value="Extra Espresso Shot" class="accent-caramel w-4 h-4 rounded">
+                                    <span class="text-xs font-medium text-espresso">Extra Shot Espresso</span>
+                                </div>
+                                <span class="text-xs font-semibold text-caramel">+Rp 5.000</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-caramel/10 flex items-center justify-between gap-4">
+                        <div class="flex items-center border border-caramel/30 rounded-full bg-warmbg px-3 py-1.5">
+                            <button type="button" onclick="adjustModalQty(-1)" class="w-6 h-6 text-espresso font-bold hover:text-caramel">-</button>
+                            <span id="modalQty" class="px-3 text-xs font-bold text-espresso">1</span>
+                            <button type="button" onclick="adjustModalQty(1)" class="w-6 h-6 text-espresso font-bold hover:text-caramel">+</button>
+                        </div>
+
+                        <button type="submit" class="flex-1 bg-espresso hover:bg-coffeebrown text-cream font-medium py-3 rounded-full text-xs sm:text-sm shadow-lg transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Tambah ke Keranjang • </span>
+                            <span id="modalTotalPrice">Rp 0</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-xs" onclick="toggleCartDrawer()"></div>
+        <div class="absolute right-0 top-0 bottom-0 max-w-md w-full bg-white shadow-2xl flex flex-col justify-between z-10">
+            <div class="p-5 border-b border-caramel/10 bg-espresso text-cream flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-bag-shopping text-caramel text-lg"></i>
+                    <h3 class="font-serif font-bold text-lg">Pesanan Saya</h3>
+                </div>
+                <button onclick="toggleCartDrawer()" class="text-cream/70 hover:text-cream text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="p-5 flex-1 overflow-y-auto space-y-4"></div>
+
+            <div class="p-5 border-t border-caramel/10 bg-warmbg space-y-3">
+                <div class="space-y-1.5 text-xs">
+                    <div class="flex justify-between text-coffeebrown">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal" class="font-semibold text-espresso">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between text-coffeebrown">
+                        <span>Pajak Resto (10%)</span>
+                        <span id="cartTax" class="font-semibold text-espresso">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between text-sm font-bold text-espresso pt-2 border-t border-caramel/20">
+                        <span>Total Bayar</span>
+                        <span id="cartTotal" class="text-caramel text-base">Rp 0</span>
+                    </div>
+                </div>
+
+                <button id="checkoutBtn" onclick="openCheckoutModal()" class="w-full bg-espresso hover:bg-coffeebrown text-cream py-3.5 rounded-full font-semibold text-xs sm:text-sm shadow-md transition flex items-center justify-center space-x-2">
+                    <span>Lanjut ke Pembayaran</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT SIMULATION MODAL -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-caramel/20 relative">
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-caramel/20 text-caramel rounded-full flex items-center justify-center mx-auto mb-2 text-xl">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-espresso">Konfirmasi Pesanan</h3>
+                <p class="text-xs text-coffeebrown">Simulasi Checkout Restoran / Dine-In</p>
+            </div>
+
+            <div id="checkoutSummary" class="bg-warmbg p-4 rounded-2xl border border-caramel/20 space-y-3 text-xs mb-6 max-h-48 overflow-y-auto"></div>
+
+            <div class="space-y-3 mb-6">
+                <div>
+                    <label class="block text-xs font-semibold text-espresso mb-1">Nomor Meja / Metode Tipe</label>
+                    <select id="orderType" class="w-full bg-warmbg border border-caramel/20 rounded-xl p-2.5 text-xs text-espresso">
+                        <option value="Dine-In (Meja 08)">Dine-In (Meja No. 08)</option>
+                        <option value="Takeaway">Takeaway (Bawa Pulang)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-espresso mb-1">Metode Pembayaran</label>
+                    <select class="w-full bg-warmbg border border-caramel/20 rounded-xl p-2.5 text-xs text-espresso">
+                        <option value="QRIS">QRIS / GoPay / OVO / ShopeePay</option>
+                        <option value="Cash">Tunai di Kasir</option>
+                        <option value="Debit">Kartu Debit/Kredit</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex space-x-3">
+                <button onclick="closeCheckoutModal()" class="flex-1 py-3 border border-caramel/30 text-coffeebrown rounded-full text-xs font-semibold hover:bg-warmbg">
+                    Batal
+                </button>
+                <button onclick="processCheckout()" class="flex-1 py-3 bg-caramel hover:bg-coffeebrown text-espresso hover:text-cream rounded-full text-xs font-bold transition">
+                    Selesaikan Pesanan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS NOTIFICATION TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-espresso text-cream px-5 py-3 rounded-2xl shadow-xl border border-caramel/30 flex items-center space-x-3 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-caramel text-lg"></i>
+        <span id="toastMsg" class="text-xs font-medium">Produk berhasil ditambahkan!</span>
+    </div>
+
+    <!-- External Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
